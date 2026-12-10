@@ -240,7 +240,7 @@ textarea:focus {
 }
 
 textarea {
-  min-height: 145px;
+  min-height: 165px;
   resize: vertical;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
@@ -325,9 +325,9 @@ textarea {
   border-radius: 999px;
   font-size: 12px;
   font-weight: 750;
-  background: rgba(37, 99, 235, .18);
-  border: 1px solid rgba(96, 165, 250, .35);
-  color: #bfdbfe;
+  background: rgba(251, 191, 36, .16);
+  border: 1px solid rgba(251, 191, 36, .4);
+  color: #fde68a;
 }
 
 .badge.ok {
@@ -390,10 +390,11 @@ textarea {
 }
 
 .question-text {
-  font-size: clamp(20px, 3.6vw, 29px);
+  font-size: clamp(19px, 3.2vw, 26px);
   font-weight: 800;
-  line-height: 1.42;
+  line-height: 1.48;
   margin: 12px 0 22px;
+  white-space: pre-line;
 }
 
 .options {
@@ -509,6 +510,19 @@ textarea {
   border: 1px solid var(--border);
   font-size: 13px;
   line-height: 1.6;
+}
+
+/* PREVIEW SOAL TERUPLOAD */
+.preview-box {
+  margin-top: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(11, 20, 38, .65);
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 /* OWNER RECORDS TABLE */
@@ -628,13 +642,12 @@ table.owner-table tr:last-child td {
       <div class="school-logo-box" id="headerLogo">🏫</div>
       <div>
         <div class="brand-title" id="headerSchoolName">UJIAN <span>CERDAS</span></div>
-        <div class="school-sub" id="headerExamMeta">Portal Ujian Sekolah · Upload Word/PDF, Panel Pemilik &amp; Ekspor PDF</div>
+        <div class="school-sub" id="headerExamMeta">Portal Ujian Sekolah · Soal Ujian Diambil Langsung dari File Word / PDF yang Di-upload</div>
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <span class="badge ok" id="questionCountBadge">0 Soal Siap</span>
+      <span class="badge" id="questionCountBadge">Belum Ada Soal</span>
       <button class="btn gold" id="toggleOwnerBtn" onclick="toggleOwnerPanel()">👨‍💼 Panel Pemilik (<span id="ownerSubmissionCount">0</span>)</button>
-      <button class="btn" id="sampleBtn" onclick="loadSampleQuestions()">Muat Contoh Soal</button>
       <button class="btn hidden" id="teacherModeBtn" onclick="exitStudentSharedMode()">Mode Pembuat Soal</button>
     </div>
   </header>
@@ -678,7 +691,7 @@ table.owner-table tr:last-child td {
     <img id="bannerPreviewImg" class="hidden" alt="Banner Ujian Sekolah">
     <div class="banner-overlay">
       <h1 id="bannerHeading">Portal Ujian Sekolah Interaktif</h1>
-      <p id="bannerSubtext">Unggah soal file Word (.doc/.docx) atau PDF (.pdf), atur logo dan banner sekolah, bagikan link ke anak, cek nilai di web pemilik, dan unduh hasil dalam format PDF.</p>
+      <p id="bannerSubtext">Upload file soal Word (.doc/.docx) atau PDF (.pdf) beserta kunci jawabannya. Seluruh soal yang di-upload itulah yang akan tampil pada lembar ujian anak.</p>
     </div>
   </section>
 
@@ -699,7 +712,7 @@ table.owner-table tr:last-child td {
           </div>
           <div class="field">
             <label for="secondsInput">Waktu per Soal (detik)</label>
-            <input type="number" id="secondsInput" min="5" max="300" value="30" onchange="syncBranding()">
+            <input type="number" id="secondsInput" min="5" max="300" value="45" onchange="syncBranding()">
           </div>
         </div>
         <div class="field">
@@ -723,24 +736,24 @@ table.owner-table tr:last-child td {
 
       <!-- KOLOM 2: UPLOAD SOAL WORD / PDF & KUNCI JAWABAN -->
       <section class="panel">
-        <h2 class="section-title">📄 2. Upload Soal (Word / PDF) &amp; Kunci Jawaban</h2>
+        <h2 class="section-title">📄 2. Upload File Soal (Word / PDF) &amp; Kunci</h2>
         <p class="muted" style="margin-top:0">
-          Upload file <b>.doc</b>, <b>.docx</b>, atau <b>.pdf</b> (atau <b>.csv/.json</b>). Format per baris soal:<br>
-          <code>Pertanyaan | Opsi A | Opsi B | Opsi C | Opsi D | Kunci (A-D) | Pembahasan</code>
+          Pilih file <b>Word (.doc / .docx)</b> atau <b>PDF (.pdf)</b> yang berisi soal dan kunci jawaban. Soal dari file tersebut akan langsung menjadi isi ujian.
         </p>
         <div class="field">
-          <label for="questionFileInput">Upload File Soal (.doc, .docx, .pdf, .csv, .json)</label>
-          <input type="file" id="questionFileInput" accept=".doc,.docx,.pdf,.csv,.json,.txt" onchange="handleQuestionFile(event)">
+          <label for="questionFileInput">Upload File Soal (.doc, .docx, .pdf)</label>
+          <input type="file" id="questionFileInput" accept=".doc,.docx,.pdf,.txt,.csv,.json" onchange="handleQuestionFile(event)">
         </div>
         <div class="field">
-          <label for="rawQuestionText">Daftar Soal &amp; Kunci Jawaban (Bisa Diperiksa / Diedit)</label>
-          <textarea id="rawQuestionText" placeholder="Contoh:&#10;Ibu kota Provinsi Nusa Tenggara Barat adalah? | Mataram | Denpasar | Kupang | Surabaya | A | Mataram adalah ibu kota NTB.&#10;Hasil dari 12 x 8 adalah? | 86 | 92 | 96 | 104 | C | 12 x 8 = 96."></textarea>
+          <label for="rawQuestionText">Isi Soal &amp; Kunci Jawaban Hasil Upload (Bisa Diperiksa / Diedit)</label>
+          <textarea id="rawQuestionText" placeholder="Unggah file Word (.doc/.docx) atau PDF (.pdf) di atas. Soal dari file Anda akan otomatis muncul di sini..."></textarea>
         </div>
         <div class="actions">
-          <button class="btn primary" onclick="processQuestionsFromInput()">Proses &amp; Simpan Bank Soal</button>
-          <button class="btn" onclick="downloadSampleCsvTemplate()">Unduh Template CSV</button>
+          <button class="btn primary" onclick="processQuestionsFromInput()">Terapkan Soal ke Ujian</button>
+          <button class="btn danger" onclick="clearUploadedQuestions()">Kosongkan Soal</button>
         </div>
         <div id="bankStatus" class="muted" style="margin-top:10px"></div>
+        <div id="uploadedPreviewBox" class="preview-box hidden"></div>
       </section>
     </div>
 
@@ -748,7 +761,7 @@ table.owner-table tr:last-child td {
     <section class="panel" id="shareLinkPanel">
       <h2 class="section-title">🔗 Generate Link Ujian untuk Dibagikan ke Murid</h2>
       <p class="muted" style="margin-top:0">
-        Klik <b>Buat Link Ujian Murid</b> setelah soal &amp; kunci jawaban diproses, lalu bagikan link-nya kepada anak.
+        Setelah file soal Word/PDF di-upload dan diterapkan, klik <b>Buat Link Ujian Murid</b> lalu bagikan link tersebut ke anak.
       </p>
       <div class="actions" style="margin-top:0">
         <button class="btn primary" onclick="generateStudentExamLink()">Buat Link Ujian Murid</button>
@@ -756,7 +769,7 @@ table.owner-table tr:last-child td {
       </div>
       <div class="field" style="margin-top:12px;margin-bottom:0">
         <label for="studentShareLinkInput">Link Ujian Murid</label>
-        <input type="text" id="studentShareLinkInput" class="share-link-input" readonly placeholder="Klik 'Buat Link Ujian Murid' untuk menghasilkan tautan...">
+        <input type="text" id="studentShareLinkInput" class="share-link-input" readonly placeholder="Upload soal terlebih dahulu, lalu klik 'Buat Link Ujian Murid'...">
       </div>
       <div id="shareLinkInfo" class="muted" style="margin-top:8px"></div>
     </section>
@@ -778,10 +791,10 @@ table.owner-table tr:last-child td {
           <input type="text" id="examDateInput" placeholder="Contoh: Kamis, 10 Desember 2026">
         </div>
         <div class="field" style="margin-bottom:0">
-          <label for="shuffleOptionSelect">Acak Urutan Soal?</label>
+          <label for="shuffleOptionSelect">Urutan Soal</label>
           <select id="shuffleOptionSelect">
-            <option value="no" selected>Tidak (Sesuai Nomor Urut 1, 2, 3...)</option>
-            <option value="yes">Ya (Diacak saat mulai)</option>
+            <option value="no" selected>Sesuai Nomor di File Soal (1, 2, 3...)</option>
+            <option value="yes">Diacak saat mulai</option>
           </select>
         </div>
       </div>
@@ -797,7 +810,7 @@ table.owner-table tr:last-child td {
       <div class="exam-top">
         <span id="examStudentInfo">Siswa: -</span>
         <span id="examProgressText">Soal 1 / 1</span>
-        <span class="timer" id="examTimer">⏱ 30s</span>
+        <span class="timer" id="examTimer">⏱ 45s</span>
       </div>
       <div class="progress"><div id="examProgressBar"></div></div>
       <div class="question-num" id="examQuestionNum">NOMOR 1</div>
@@ -860,49 +873,17 @@ table.owner-table tr:last-child td {
 </div>
 
 <script>
-const STORAGE_KEY = 'ujianCerdasDataV2';
-
-const SAMPLE_QUESTIONS = [
-  {
-    q: 'Ibu kota Provinsi Nusa Tenggara Barat adalah?',
-    options: ['Mataram', 'Denpasar', 'Kupang', 'Surabaya'],
-    answerIndex: 0,
-    explanation: 'Kota Mataram merupakan ibu kota Provinsi Nusa Tenggara Barat.'
-  },
-  {
-    q: 'Hasil dari 15 × 6 adalah?',
-    options: ['75', '80', '90', '95'],
-    answerIndex: 2,
-    explanation: '15 × 6 = 90.'
-  },
-  {
-    q: 'Unsur seni rupa yang terbentuk dari hubungan titik-titik yang memanjang disebut?',
-    options: ['Bidang', 'Garis', 'Tekstur', 'Warna'],
-    answerIndex: 1,
-    explanation: 'Garis terbentuk dari susunan titik yang memanjang dan berarah.'
-  },
-  {
-    q: 'Rumus kimia air adalah?',
-    options: ['CO2', 'H2O', 'O2', 'NaCl'],
-    answerIndex: 1,
-    explanation: 'Satu molekul air tersusun dari dua atom hidrogen dan satu atom oksigen (H2O).'
-  },
-  {
-    q: 'Lawan kata (antonim) dari kata "efisien" adalah?',
-    options: ['Praktis', 'Boros', 'Tepat', 'Cepat'],
-    answerIndex: 1,
-    explanation: 'Efisien berarti hemat/tepat guna; lawan katanya adalah boros.'
-  }
-];
+const STORAGE_KEY = 'ujianCerdasUploadedOnlyV3';
 
 let appState = {
   schoolName: 'SMAN 1 Nusantara',
-  subject: 'Penilaian Harian',
+  subject: 'Ujian Sekolah',
   bannerTitle: 'Portal Ujian Sekolah Interaktif',
-  secondsPerQuestion: 30,
+  secondsPerQuestion: 45,
   logoDataUrl: '',
   bannerDataUrl: '',
-  questions: [...SAMPLE_QUESTIONS],
+  uploadedFileName: '',
+  questions: [],
   submissions: []
 };
 
@@ -918,7 +899,7 @@ let examSession = {
   results: [],
   locked: false,
   timerId: null,
-  timeLeft: 30
+  timeLeft: 45
 };
 
 function getDefaultIndonesianDate() {
@@ -971,7 +952,7 @@ function loadSharedExamFromUrlHash() {
     appState.schoolName = String(payload.schoolName || 'Sekolah').trim() || 'Sekolah';
     appState.subject = String(payload.subject || 'Ujian Sekolah').trim() || 'Ujian Sekolah';
     appState.bannerTitle = String(payload.bannerTitle || 'Lembar Ujian Siswa').trim() || 'Lembar Ujian Siswa';
-    appState.secondsPerQuestion = Math.max(5, Math.min(300, Number(payload.secondsPerQuestion) || 30));
+    appState.secondsPerQuestion = Math.max(5, Math.min(300, Number(payload.secondsPerQuestion) || 45));
     appState.questions = payload.questions.map(item => ({
       q: String(item.q || '').trim(),
       options: [
@@ -993,7 +974,6 @@ function loadSharedExamFromUrlHash() {
 function applyModeVisibility() {
   document.getElementById('teacherSetupGrid').classList.toggle('hidden', isStudentSharedMode);
   document.getElementById('shareLinkPanel').classList.toggle('hidden', isStudentSharedMode);
-  document.getElementById('sampleBtn').classList.toggle('hidden', isStudentSharedMode);
   document.getElementById('teacherModeBtn').classList.toggle('hidden', !isStudentSharedMode);
 }
 
@@ -1009,7 +989,7 @@ function generateStudentExamLink() {
   }
 
   if (!appState.questions.length) {
-    alert('Belum ada soal yang siap. Masukkan atau unggah soal terlebih dahulu.');
+    alert('Belum ada soal yang di-upload. Silakan upload file soal Word (.doc/.docx) atau PDF (.pdf) terlebih dahulu.');
     return;
   }
 
@@ -1029,9 +1009,9 @@ function generateStudentExamLink() {
 
   const infoEl = document.getElementById('shareLinkInfo');
   if (shareUrl.length > 16000) {
-    infoEl.innerHTML = `<span style="color:var(--gold)">⚠️ Link dibuat (${appState.questions.length} soal), namun panjang URL cukup besar (${shareUrl.length} karakter).</span>`;
+    infoEl.innerHTML = `<span style="color:var(--gold)">⚠️ Link dibuat (${appState.questions.length} soal dari file upload), namun panjang URL cukup besar (${shareUrl.length} karakter).</span>`;
   } else {
-    infoEl.innerHTML = `<span style="color:var(--green)">✓ Link ujian siap dibagikan (${appState.questions.length} soal · ${shareUrl.length} karakter).</span>`;
+    infoEl.innerHTML = `<span style="color:var(--green)">✓ Link ujian berisi ${appState.questions.length} soal hasil upload siap dibagikan (${shareUrl.length} karakter).</span>`;
   }
 }
 
@@ -1072,7 +1052,7 @@ function loadState() {
     appState = {
       ...appState,
       ...saved,
-      questions: Array.isArray(saved.questions) && saved.questions.length ? saved.questions : [...SAMPLE_QUESTIONS],
+      questions: Array.isArray(saved.questions) ? saved.questions : [],
       submissions: Array.isArray(saved.submissions) ? saved.submissions : []
     };
   } catch (e) {}
@@ -1111,15 +1091,15 @@ function syncBranding() {
     appState.schoolName = document.getElementById('schoolNameInput').value.trim() || 'Sekolah Anda';
     appState.subject = document.getElementById('subjectInput').value.trim() || 'Ujian Sekolah';
     appState.bannerTitle = document.getElementById('bannerTitleInput').value.trim() || 'Portal Ujian Sekolah Interaktif';
-    appState.secondsPerQuestion = Math.max(5, Math.min(300, Number(document.getElementById('secondsInput').value) || 30));
+    appState.secondsPerQuestion = Math.max(5, Math.min(300, Number(document.getElementById('secondsInput').value) || 45));
   }
 
   document.getElementById('headerSchoolName').innerHTML = `${escapeHtml(appState.schoolName)} <span>EXAM</span>`;
   document.getElementById('headerExamMeta').textContent = `Mapel/Ujian: ${appState.subject} · ${appState.secondsPerQuestion} detik/soal`;
   document.getElementById('bannerHeading').textContent = appState.bannerTitle;
   document.getElementById('bannerSubtext').textContent = isStudentSharedMode
-    ? `${appState.schoolName} — ${appState.subject}. Isi Nama, Kelas, dan Hari/Tanggal lalu klik Mulai Ujian Sekarang.`
-    : `${appState.schoolName} — ${appState.subject}. Unggah soal Word/PDF, bagikan link ke anak, cek nilai di Panel Pemilik, dan unduh hasil ke PDF.`;
+    ? `${appState.schoolName} — ${appState.subject} (${appState.questions.length} Soal). Isi Nama, Kelas, dan Hari/Tanggal lalu mulai ujian.`
+    : `${appState.schoolName} — ${appState.subject}. Soal yang tertera di ujian berasal langsung dari file Word (.doc/.docx) atau PDF (.pdf) yang di-upload.`;
 
   const logoBox = document.getElementById('headerLogo');
   if (!isStudentSharedMode && appState.logoDataUrl) {
@@ -1147,9 +1127,27 @@ function syncBranding() {
 function updateBankBadge() {
   const count = appState.questions.length;
   const badge = document.getElementById('questionCountBadge');
-  badge.textContent = `${count} Soal Siap`;
-  badge.className = count > 0 ? 'badge ok' : 'badge';
-  document.getElementById('bankStatus').textContent = `Status Bank Soal: ${count} butir soal beserta kunci jawaban aktif.`;
+  const previewBox = document.getElementById('uploadedPreviewBox');
+
+  if (count > 0) {
+    badge.textContent = `${count} Soal Ter-upload`;
+    badge.className = 'badge ok';
+    const srcLabel = appState.uploadedFileName ? ` dari file "${appState.uploadedFileName}"` : '';
+    document.getElementById('bankStatus').innerHTML =
+      `<span style="color:var(--green)">✓ Aktif: <b>${count} butir soal</b>${escapeHtml(srcLabel)} siap digunakan pada ujian.</span>`;
+
+    previewBox.classList.remove('hidden');
+    previewBox.innerHTML = appState.questions.map((item, i) => {
+      const keyLetter = ['A', 'B', 'C', 'D'][item.answerIndex] || 'A';
+      return `<div style="margin-bottom:6px"><b>${i + 1}.</b> ${escapeHtml(item.q)} <span style="color:var(--green)">[Kunci: ${keyLetter}]</span></div>`;
+    }).join('');
+  } else {
+    badge.textContent = 'Belum Ada Soal';
+    badge.className = 'badge';
+    document.getElementById('bankStatus').textContent = 'Belum ada file soal yang di-upload. Silakan upload file Word (.doc/.docx) atau PDF (.pdf).';
+    previewBox.classList.add('hidden');
+    previewBox.innerHTML = '';
+  }
 }
 
 function handleImageUpload(event, target) {
@@ -1172,6 +1170,17 @@ function clearBrandingImages() {
   syncBranding();
 }
 
+function clearUploadedQuestions() {
+  appState.questions = [];
+  appState.uploadedFileName = '';
+  document.getElementById('questionFileInput').value = '';
+  document.getElementById('rawQuestionText').value = '';
+  document.getElementById('studentShareLinkInput').value = '';
+  document.getElementById('shareLinkInfo').textContent = '';
+  updateBankBadge();
+  saveState();
+}
+
 /* EKSTRAKSI TEKS DARI FILE WORD (.DOC / .DOCX) & PDF (.PDF) */
 async function extractTextFromUploadedFile(file) {
   const name = (file.name || '').toLowerCase();
@@ -1190,24 +1199,17 @@ async function extractTextFromUploadedFile(file) {
 }
 
 async function extractDocxText(arrayBuffer) {
-  // .docx adalah arsip ZIP berisi word/document.xml; gunakan DecompressionStream bila didukung
   const bytes = new Uint8Array(arrayBuffer);
-  const zipEntryRegex = /PK\x03\x04[\s\S]*?/g;
-  const textDecoder = new TextDecoder('utf-8', { fatal: false });
-  const rawStr = textDecoder.decode(bytes);
-
-  // Coba cari bagian XML teks langsung jika tidak terkompresi atau gunakan DecompressionStream
   if (typeof DecompressionStream !== 'undefined') {
     const xmlChunks = await extractZipXmlTextWithDecompression(bytes);
     if (xmlChunks) return xmlChunks;
   }
-
+  const rawStr = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
   const xmlMatches = rawStr.match(/<w:t[^>]*>([\s\S]*?)<\/w:t>/g) || [];
   return xmlMatches.map(m => m.replace(/<[^>]+>/g, '')).join(' ');
 }
 
 async function extractZipXmlTextWithDecompression(bytes) {
-  const entries = [];
   let offset = 0;
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 
@@ -1270,11 +1272,10 @@ function parseWordDocumentXml(xmlText) {
 function extractDocText(arrayBuffer) {
   const bytes = new Uint8Array(arrayBuffer);
   const latin = new TextDecoder('latin1').decode(bytes);
-  const cleaned = latin
+  return latin
     .replace(/[^\x20-\x7E\n\r\u00A0-\u024F]/g, ' ')
     .replace(/\s{2,}/g, ' ')
     .trim();
-  return cleaned;
 }
 
 function extractPdfText(arrayBuffer) {
@@ -1282,7 +1283,6 @@ function extractPdfText(arrayBuffer) {
   const raw = new TextDecoder('latin1').decode(bytes);
   const lines = [];
 
-  // Ambil string teks di dalam operator PDF Tj / TJ
   const tjMatches = [...raw.matchAll(/\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*Tj/g)];
   tjMatches.forEach(m => {
     const val = decodePdfEscapedString(m[1]).trim();
@@ -1317,7 +1317,7 @@ function decodePdfEscapedString(str) {
     .replace(/\\\\/g, '\\');
 }
 
-/* PARSING SOAL (MENDUKUNG FORMAT PIPE '|' ATAU BLOK SOAL TERSTRUKTUR DARI WORD/PDF) */
+/* PARSING SOAL DARI FILE WORD / PDF */
 function parseAnswerKey(rawKey) {
   const val = String(rawKey || '').trim().toUpperCase();
   if (val === 'A' || val === '1') return 0;
@@ -1347,6 +1347,20 @@ function parseDelimitedLine(line) {
   return parts;
 }
 
+function extractGlobalAnswerKeyMap(fullText) {
+  const map = {};
+  const keySectionMatch = fullText.match(/(?:kunci\s*jawaban|kunci|jawaban)\s*[:\-]?\s*([\s\S]+)$/i);
+  const targetText = keySectionMatch ? keySectionMatch[1] : fullText;
+  const pairs = [...targetText.matchAll(/\b(\d{1,3})\s*[\.\)\:\-\=]?\s*([A-Da-d])\b/g)];
+  pairs.forEach(m => {
+    const num = Number(m[1]);
+    if (num >= 1 && num <= 200) {
+      map[num] = parseAnswerKey(m[2]);
+    }
+  });
+  return map;
+}
+
 function parseQuestionsText(text) {
   const trimmed = String(text || '').trim();
   if (!trimmed) return [];
@@ -1370,14 +1384,14 @@ function parseQuestionsText(text) {
       }));
   }
 
+  // 1. Cek format baris berpemisah '|' atau ';' atau ','
   const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-  const parsed = [];
-
+  const pipeParsed = [];
   lines.forEach((line, idx) => {
     const cols = parseDelimitedLine(line);
     if (idx === 0 && /pertanyaan|question/i.test(cols[0] || '') && cols.length >= 6) return;
     if (cols.length >= 6) {
-      parsed.push({
+      pipeParsed.push({
         q: cols[0],
         options: [cols[1] || '', cols[2] || '', cols[3] || '', cols[4] || ''],
         answerIndex: parseAnswerKey(cols[5]),
@@ -1385,35 +1399,48 @@ function parseQuestionsText(text) {
       });
     }
   });
+  if (pipeParsed.length) return pipeParsed;
 
-  if (parsed.length) return parsed;
+  // 2. Parser naskah soal Word / PDF bernomor (1. ... A. ... B. ... C. ... D. ... Kunci: ...)
+  const globalKeyMap = extractGlobalAnswerKeyMap(trimmed);
+  const normalized = trimmed.replace(/\s+([A-Da-d][\.\)])\s+/g, '\n$1 ');
+  const blocks = normalized.split(/\n(?=\d{1,3}[\.\)]\s*)/);
+  const docParsed = [];
 
-  // Fallback parser untuk teks bebas dari Word/PDF (nomor soal + A/B/C/D + kunci)
-  const blocks = trimmed.split(/\n(?=\d+[\.\)]\s*)/);
   blocks.forEach(block => {
     const bLines = block.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
     if (!bLines.length) return;
-    const questionLine = bLines[0].replace(/^\d+[\.\)]\s*/, '').trim();
+    const numMatch = bLines[0].match(/^(\d{1,3})[\.\)]\s*(.+)$/);
+    if (!numMatch) return;
+
+    const qNum = Number(numMatch[1]);
+    const questionParts = [numMatch[2].trim()];
     const opts = ['', '', '', ''];
-    let ansIdx = 0;
+    let ansIdx = typeof globalKeyMap[qNum] === 'number' ? globalKeyMap[qNum] : 0;
     let exp = '';
+    let startedOptions = false;
 
     bLines.slice(1).forEach(l => {
       const optMatch = l.match(/^([A-Da-d])[\.\)\:\-]\s*(.+)$/);
-      const keyMatch = l.match(/^(?:kunci|jawaban|key)\s*[:=\-]?\s*([A-Da-d1-4])$/i);
+      const keyMatch = l.match(/^(?:kunci\s*jawaban|kunci|jawaban|key)\s*[:=\-]?\s*([A-Da-d1-4])$/i);
       const expMatch = l.match(/^(?:pembahasan|penjelasan|bahas)\s*[:=\-]\s*(.+)$/i);
+
       if (optMatch) {
+        startedOptions = true;
         const idx = parseAnswerKey(optMatch[1]);
         opts[idx] = optMatch[2].trim();
       } else if (keyMatch) {
         ansIdx = parseAnswerKey(keyMatch[1]);
       } else if (expMatch) {
         exp = expMatch[1].trim();
+      } else if (!startedOptions && !/^(?:kunci\s*jawaban|kunci)/i.test(l)) {
+        questionParts.push(l);
       }
     });
 
-    if (questionLine && opts.some(Boolean)) {
-      parsed.push({
+    const questionLine = questionParts.join('\n').trim();
+    if (questionLine && opts.filter(Boolean).length >= 2) {
+      docParsed.push({
         q: questionLine,
         options: opts,
         answerIndex: ansIdx,
@@ -1422,7 +1449,7 @@ function parseQuestionsText(text) {
     }
   });
 
-  return parsed;
+  return docParsed;
 }
 
 async function handleQuestionFile(event) {
@@ -1434,14 +1461,16 @@ async function handleQuestionFile(event) {
     const parsed = parseQuestionsText(extractedText);
 
     if (parsed.length) {
-      document.getElementById('rawQuestionText').value = questionsToPipeText(parsed);
+      appState.uploadedFileName = file.name;
       appState.questions = parsed;
+      document.getElementById('rawQuestionText').value = questionsToPipeText(parsed);
       updateBankBadge();
       saveState();
-      alert(`Berhasil membaca ${parsed.length} soal dari file "${file.name}". Silakan periksa kunci jawaban lalu klik Proses & Simpan Bank Soal bila perlu.`);
+      alert(`Berhasil memuat ${parsed.length} soal dari file "${file.name}". Soal tersebut kini aktif untuk ujian!`);
     } else {
+      appState.uploadedFileName = file.name;
       document.getElementById('rawQuestionText').value = extractedText;
-      alert(`Teks dari "${file.name}" sudah dimuat ke kotak soal. Sesuaikan format per baris (Pertanyaan | A | B | C | D | Kunci) lalu klik Proses & Simpan Bank Soal.`);
+      alert(`Teks dari "${file.name}" sudah dimuat ke kotak soal. Periksa formatnya agar terbaca sebagai pilihan ganda & kunci jawaban, lalu klik "Terapkan Soal ke Ujian".`);
     }
   } catch (err) {
     alert('Gagal membaca file: ' + err.message);
@@ -1452,33 +1481,17 @@ function processQuestionsFromInput() {
   try {
     const parsed = parseQuestionsText(document.getElementById('rawQuestionText').value);
     if (!parsed.length) {
-      alert('Format soal belum terbaca. Pastikan formatnya: Pertanyaan | Opsi A | Opsi B | Opsi C | Opsi D | Kunci (A-D)');
+      alert('Soal belum terbaca. Pastikan setiap soal memiliki pertanyaan, opsi pilihan (A–D), dan kunci jawaban.');
       return;
     }
     appState.questions = parsed;
     document.getElementById('rawQuestionText').value = questionsToPipeText(parsed);
     updateBankBadge();
     saveState();
-    alert(`Berhasil menyimpan ${parsed.length} soal beserta kunci jawaban!`);
+    alert(`Berhasil menerapkan ${parsed.length} soal ke lembar ujian!`);
   } catch (err) {
-    alert('Gagal memproses format soal: ' + err.message);
+    alert('Gagal memproses soal: ' + err.message);
   }
-}
-
-function loadSampleQuestions() {
-  appState.questions = [...SAMPLE_QUESTIONS];
-  document.getElementById('rawQuestionText').value = questionsToPipeText(appState.questions);
-  updateBankBadge();
-  saveState();
-}
-
-function downloadSampleCsvTemplate() {
-  const csvRows = [
-    ['Nomor', 'Pertanyaan', 'Opsi A', 'Opsi B', 'Opsi C', 'Opsi D', 'Kunci', 'Pembahasan'],
-    ['1', 'Ibu kota Provinsi Nusa Tenggara Barat adalah?', 'Mataram', 'Denpasar', 'Kupang', 'Surabaya', 'A', 'Mataram adalah ibu kota NTB.'],
-    ['2', 'Hasil dari 15 x 6 adalah?', '75', '80', '90', '95', 'C', '15 x 6 = 90.']
-  ];
-  triggerDownload('template_soal_ujian.csv', csvRows.map(r => r.map(csvEscape).join(',')).join('\n'), 'text/csv;charset=utf-8;');
 }
 
 function showView(viewId) {
@@ -1489,7 +1502,7 @@ function showView(viewId) {
 
 function startExam() {
   if (!appState.questions.length) {
-    alert('Silakan unggah atau masukkan soal terlebih dahulu.');
+    alert('Belum ada soal yang di-upload. Silakan upload file soal Word (.doc/.docx) atau PDF (.pdf) terlebih dahulu.');
     return;
   }
   const studentName = document.getElementById('studentNameInput').value.trim();
@@ -1895,11 +1908,6 @@ function exportAllOwnerToExcel() {
   triggerDownload(`Rekap_Nilai_${appState.schoolName.replace(/[^a-zA-Z0-9_-]/g, '_')}.xls`, htmlTable, 'application/vnd.ms-excel;charset=utf-8;');
 }
 
-function csvEscape(value) {
-  const s = String(value ?? '');
-  return `"${s.replace(/"/g, '""')}"`;
-}
-
 function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -1933,7 +1941,7 @@ function syncInputsFromState() {
   document.getElementById('subjectInput').value = appState.subject;
   document.getElementById('bannerTitleInput').value = appState.bannerTitle;
   document.getElementById('secondsInput').value = appState.secondsPerQuestion;
-  document.getElementById('rawQuestionText').value = questionsToPipeText(appState.questions);
+  document.getElementById('rawQuestionText').value = appState.questions.length ? questionsToPipeText(appState.questions) : '';
 }
 
 /* INISIALISASI */
