@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>UJIAN CERDAS | Portal Ujian Sekolah</title>
+<style>
+:root {
+  --bg: #080d1b;
+  --panel: rgba(18, 28, 50, .9);
+  --panel2: #1b2945;
+  --text: #f5f7ff;
+  --muted: #a5b3cc;
+  --blue: #60a5fa;
+  --blue2: #2563eb;
+  --purple: #a78bfa;
+  --green: #34d399;
+  --red: #fb7185;
+  --gold: #fbbf24;
+  --border: rgba(148, 163, 184, .18);
+  --shadow: 0 18px 50px rgba(0, 0, 0, .28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(37, 99, 235, .22), transparent 35%),
+    radial-gradient(ellipse at 90% 12%, rgba(124, 58, 237, .19), transparent 32%),
+    linear-gradient(145deg, #080d1b, #0d1629 55%, #090e1d);
+  background-attachment: fixed;
+}
+
+button, select, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wrap {
+  width: min(1120px, 92%);
+  margin: auto;
+  padding: 24px 0 64px;
+}
+
+/* TOP SCHOOL HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.school-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.school-logo-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 15px;
+  background: rgba(11, 20, 38, .9);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-size: 26px;
+}
+
+.school-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-title {
+  font-size: clamp(19px, 3vw, 25px);
+  font-weight: 900;
+  letter-spacing: .4px;
+  overflow-wrap: anywhere;
+}
+
+.brand-title span {
+  color: var(--blue);
+}
+
+.school-sub {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* BANNER */
+.banner-wrap {
+  margin-bottom: 22px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background:
+    radial-gradient(circle at 90% 15%, rgba(167, 139, 250, .26), transparent 34%),
+    linear-gradient(120deg, #173d78, #33265e 62%, #20244f);
+  position: relative;
+}
+
+.banner-wrap img {
+  display: block;
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+}
+
+.banner-overlay {
+  padding: 28px 30px;
+}
+
+.banner-wrap.has-image .banner-overlay {
+  position: relative;
+  background: linear-gradient(180deg, rgba(8, 13, 27, .25) 0%, rgba(8, 13, 27, .82) 100%);
+  margin-top: -92px;
+  padding-top: 38px;
+}
+
+.banner-overlay h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 4.2vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -.8px;
+}
+
+.banner-overlay p {
+  margin: 0;
+  color: #dce8ff;
+  max-width: 720px;
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+/* PANELS & GRID */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(15px);
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 18px;
+  margin: 0 0 14px;
+  letter-spacing: -.2px;
+}
+
+.muted {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  background: #0b1426;
+  color: var(--text);
+  border: 1px solid #334666;
+  border-radius: 12px;
+  padding: 11px 13px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, .14);
+}
+
+textarea {
+  min-height: 135px;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* BUTTONS */
+.btn {
+  padding: 11px 17px;
+  border-radius: 13px;
+  color: #fff;
+  background: rgba(30, 45, 72, .92);
+  border: 1px solid var(--border);
+  font-weight: 750;
+  font-size: 14px;
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1), background .2s, box-shadow .2s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #273c63;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, .16);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(.98);
+}
+
+.btn.primary {
+  background: linear-gradient(120deg, #2563eb, #7045dc);
+  border: 0;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, .25);
+}
+
+.btn.success {
+  background: linear-gradient(120deg, #059669, #0f766e);
+  border: 0;
+}
+
+.btn.danger {
+  background: rgba(87, 31, 53, .75);
+  border-color: rgba(251, 113, 133, .4);
+  color: #ffe4e6;
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 14px;
+}
+
+/* STATUS BADGE */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 750;
+  background: rgba(37, 99, 235, .18);
+  border: 1px solid rgba(96, 165, 250, .35);
+  color: #bfdbfe;
+}
+
+.badge.ok {
+  background: rgba(16, 185, 129, .16);
+  border-color: rgba(52, 211, 153, .4);
+  color: #a7f3d0;
+}
+
+/* GAME / EXAM SCREEN */
+.hidden {
+  display: none !important;
+}
+
+.exam-box {
+  max-width: 820px;
+  margin: 18px auto;
+  animation: appear .3s ease both;
+}
+
+.exam-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.progress {
+  height: 9px;
+  background: #263653;
+  border-radius: 30px;
+  overflow: hidden;
+  margin: 15px 0 22px;
+}
+
+.progress div {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  transition: width .35s ease;
+}
+
+.timer {
+  color: var(--gold);
+  font-weight: 850;
+}
+
+.timer.urgent {
+  color: var(--red);
+}
+
+.question-num {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .9px;
+  color: var(--purple);
+}
+
+.question-text {
+  font-size: clamp(20px, 3.6vw, 29px);
+  font-weight: 800;
+  line-height: 1.42;
+  margin: 12px 0 22px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.option {
+  padding: 16px;
+  text-align: left;
+  background: linear-gradient(145deg, #1b2a46, #16233b);
+  border: 1px solid #344968;
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.45;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease;
+}
+
+.option:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--blue);
+  background: #24395e;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option.correct {
+  background: rgba(6, 78, 59, .88);
+  border-color: var(--green);
+  color: #d1fae5;
+}
+
+.option.wrong {
+  background: rgba(87, 31, 53, .9);
+  border-color: var(--red);
+  color: #ffe4e6;
+}
+
+.feedback {
+  margin-top: 16px;
+  padding: 15px;
+  border-radius: 14px;
+  background: rgba(30, 45, 72, .88);
+  border: 1px solid var(--border);
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+/* RESULT & NUMBER ANALYSIS */
+.stat-card {
+  background: rgba(11, 20, 38, .78);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.stat-card small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: clamp(22px, 3.2vw, 30px);
+  margin-top: 6px;
+}
+
+.num-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.num-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.num-pill.ok {
+  background: rgba(16, 185, 129, .2);
+  border: 1px solid var(--green);
+  color: #a7f3d0;
+}
+
+.num-pill.bad {
+  background: rgba(251, 113, 133, .2);
+  border: 1px solid var(--red);
+  color: #fecdd3;
+}
+
+.detail-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.detail-item {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(11, 20, 38, .75);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .options {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER IDENTITAS SEKOLAH -->
+  <header>
+    <div class="school-brand">
+      <div class="school-logo-box" id="headerLogo">🏫</div>
+      <div>
+        <div class="brand-title" id="headerSchoolName">UJIAN <span>CERDAS</span></div>
+        <div class="school-sub" id="headerExamMeta">Portal Ujian Sekolah · Siap Unggah Soal &amp; Ekspor Excel</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span class="badge ok" id="questionCountBadge">0 Soal Siap</span>
+      <button class="btn" onclick="loadSampleQuestions()">Muat Contoh Soal</button>
+    </div>
+  </header>
+
+  <!-- BANNER SEKOLAH / UJIAN -->
+  <section class="banner-wrap" id="bannerSection">
+    <img id="bannerPreviewImg" class="hidden" alt="Banner Ujian Sekolah">
+    <div class="banner-overlay">
+      <h1 id="bannerHeading">Portal Ujian Sekolah Interaktif</h1>
+      <p id="bannerSubtext">Unggah soal beserta kunci jawaban, atur logo dan banner sekolah, biarkan siswa mengerjakan soal, lalu unduh rekap nilai serta nomor soal benar/salah ke Excel.</p>
+    </div>
+  </section>
+
+  <!-- HALAMAN SETUP & MASUK UJIAN -->
+  <main id="setupView">
+    <div class="grid-2">
+      <!-- KOLOM 1: IDENTITAS SEKOLAH & GAMBAR -->
+      <section class="panel">
+        <h2 class="section-title">🏫 1. Identitas Sekolah, Logo &amp; Banner</h2>
+        <div class="field">
+          <label for="schoolNameInput">Nama Sekolah</label>
+          <input type="text" id="schoolNameInput" placeholder="Contoh: SMA Islam Plus Musthofa Kamal" oninput="syncBranding()">
+        </div>
+        <div class="grid-2" style="gap:10px">
+          <div class="field">
+            <label for="subjectInput">Mata Pelajaran / Ujian</label>
+            <input type="text" id="subjectInput" placeholder="Contoh: Seni Budaya / Fisika" oninput="syncBranding()">
+          </div>
+          <div class="field">
+            <label for="secondsInput">Waktu per Soal (detik)</label>
+            <input type="number" id="secondsInput" min="5" max="300" value="30">
+          </div>
+        </div>
+        <div class="field">
+          <label for="bannerTitleInput">Judul Banner Ujian</label>
+          <input type="text" id="bannerTitleInput" placeholder="Contoh: Penilaian Sumatif Akhir Semester" oninput="syncBranding()">
+        </div>
+        <div class="grid-2" style="gap:10px">
+          <div class="field">
+            <label for="logoFileInput">Upload Logo Sekolah (PNG/JPG)</label>
+            <input type="file" id="logoFileInput" accept="image/*" onchange="handleImageUpload(event, 'logo')">
+          </div>
+          <div class="field">
+            <label for="bannerFileInput">Upload Banner Ujian (PNG/JPG)</label>
+            <input type="file" id="bannerFileInput" accept="image/*" onchange="handleImageUpload(event, 'banner')">
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn danger" onclick="clearBrandingImages()">Hapus Logo &amp; Banner</button>
+        </div>
+      </section>
+
+      <!-- KOLOM 2: UPLOAD SOAL & KUNCI JAWABAN -->
+      <section class="panel">
+        <h2 class="section-title">📄 2. Upload Soal &amp; Kunci Jawaban</h2>
+        <p class="muted" style="margin-top:0">
+          Unggah file <b>.csv</b> atau <b>.json</b>, atau tulis langsung dengan format per baris:<br>
+          <code>Pertanyaan | Opsi A | Opsi B | Opsi C | Opsi D | Kunci (A-D atau 1-4) | Pembahasan</code>
+        </p>
+        <div class="field">
+          <label for="questionFileInput">Upload File Soal (.csv / .json)</label>
+          <input type="file" id="questionFileInput" accept=".csv,.json,.txt" onchange="handleQuestionFile(event)">
+        </div>
+        <div class="field">
+          <label for="rawQuestionText">Daftar Soal &amp; Kunci Jawaban</label>
+          <textarea id="rawQuestionText" placeholder="Contoh:&#10;Ibu kota Provinsi Nusa Tenggara Barat adalah? | Mataram | Denpasar | Kupang | Surabaya | A | Mataram adalah ibu kota NTB.&#10;Hasil dari 12 x 8 adalah? | 86 | 92 | 96 | 104 | C | 12 x 8 = 96."></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn primary" onclick="processQuestionsFromInput()">Proses &amp; Simpan Bank Soal</button>
+          <button class="btn" onclick="downloadSampleCsvTemplate()">Unduh Template CSV</button>
+        </div>
+        <div id="bankStatus" class="muted" style="margin-top:10px"></div>
+      </section>
+    </div>
+
+    <!-- KOLOM 3: DATA SISWA (DIISI OLEH ANAK) & MULAI UJIAN -->
+    <section class="panel">
+      <h2 class="section-title">✍️ 3. Identitas Peserta Ujian (Diisi Siswa)</h2>
+      <div class="grid-4">
+        <div class="field" style="margin-bottom:0">
+          <label for="studentNameInput">Nama Anak / Siswa *</label>
+          <input type="text" id="studentNameInput" placeholder="Ketik nama lengkap anak">
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="studentClassInput">Kelas *</label>
+          <input type="text" id="studentClassInput" placeholder="Contoh: XI IPA 1 / Kelas 6A">
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="examDateInput">Hari / Tanggal *</label>
+          <input type="text" id="examDateInput" placeholder="Contoh: Kamis, 10 Desember 2026">
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="shuffleOptionSelect">Acak Urutan Soal?</label>
+          <select id="shuffleOptionSelect">
+            <option value="no" selected>Tidak (Sesuai Nomor Urut 1, 2, 3...)</option>
+            <option value="yes">Ya (Diacak saat mulai)</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn success" onclick="startExam()">Mulai Ujian Sekarang →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- HALAMAN PENGERJAAN SOAL -->
+  <section id="examView" class="exam-box hidden">
+    <div class="panel">
+      <div class="exam-top">
+        <span id="examStudentInfo">Siswa: -</span>
+        <span id="examProgressText">Soal 1 / 1</span>
+        <span class="timer" id="examTimer">⏱ 30s</span>
+      </div>
+      <div class="progress"><div id="examProgressBar"></div></div>
+      <div class="question-num" id="examQuestionNum">NOMOR 1</div>
+      <div class="question-text" id="examQuestionText"></div>
+      <div class="options" id="examOptions"></div>
+      <div id="examFeedback" class="feedback hidden"></div>
+      <div class="actions">
+        <button class="btn primary hidden" id="nextQuestionBtn" onclick="goNextQuestion()">Soal Berikutnya →</button>
+        <button class="btn" onclick="quitToSetup()">Batalkan Ujian</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN HASIL & EKSPOR EXCEL -->
+  <section id="resultView" class="exam-box hidden">
+    <div class="panel">
+      <h2 class="section-title" style="font-size:22px">📊 Rekap Hasil Ujian &amp; Analisis Nomor</h2>
+      <p class="muted" id="resultMetaLine" style="margin-top:0"></p>
+
+      <div class="grid-3">
+        <div class="stat-card">
+          <small>Nilai Ujian (0–100)</small>
+          <strong id="finalGrade" style="color:var(--gold)">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Jumlah Benar</small>
+          <strong id="finalCorrectCount" style="color:var(--green)">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Jumlah Salah</small>
+          <strong id="finalWrongCount" style="color:var(--red)">0</strong>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px">
+        <div class="stat-card">
+          <small>Nomor Soal Benar</small>
+          <div class="num-pills" id="correctNumbersBox"></div>
+        </div>
+        <div class="stat-card">
+          <small>Nomor Soal Salah</small>
+          <div class="num-pills" id="wrongNumbersBox"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn success" onclick="exportToExcelXls()">📥 Unduh File Excel (.xls)</button>
+        <button class="btn primary" onclick="exportToCsv()">📄 Unduh CSV (.csv)</button>
+        <button class="btn" onclick="quitToSetup()">Ujian Siswa Berikutnya</button>
+      </div>
+
+      <h3 class="section-title" style="margin-top:24px">Rincian Jawaban per Nomor</h3>
+      <div class="detail-list" id="resultDetailList"></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'ujianCerdasDataV1';
+
+const SAMPLE_QUESTIONS = [
+  {
+    q: 'Ibu kota Provinsi Nusa Tenggara Barat adalah?',
+    options: ['Mataram', 'Denpasar', 'Kupang', 'Surabaya'],
+    answerIndex: 0,
+    explanation: 'Kota Mataram merupakan ibu kota Provinsi Nusa Tenggara Barat.'
+  },
+  {
+    q: 'Hasil dari 15 × 6 adalah?',
+    options: ['75', '80', '90', '95'],
+    answerIndex: 2,
+    explanation: '15 × 6 = 90.'
+  },
+  {
+    q: 'Unsur seni rupa yang terbentuk dari hubungan titik-titik yang memanjang disebut?',
+    options: ['Bidang', 'Garis', 'Tekstur', 'Warna'],
+    answerIndex: 1,
+    explanation: 'Garis terbentuk dari susunan titik yang memanjang dan berarah.'
+  },
+  {
+    q: 'Rumus kimia air adalah?',
+    options: ['CO2', 'H2O', 'O2', 'NaCl'],
+    answerIndex: 1,
+    explanation: 'Satu molekul air tersusun dari dua atom hidrogen dan satu atom oksigen (H2O).'
+  },
+  {
+    q: 'Lawan kata (antonim) dari kata "efisien" adalah?',
+    options: ['Praktis', 'Boros', 'Tepat', 'Cepat'],
+    answerIndex: 1,
+    explanation: 'Efisien berarti hemat/tepat guna; lawan katanya adalah boros.'
+  }
+];
+
+let appState = {
+  schoolName: 'SMAN 1 Nusantara',
+  subject: 'Penilaian Harian',
+  bannerTitle: 'Portal Ujian Sekolah Interaktif',
+  secondsPerQuestion: 30,
+  logoDataUrl: '',
+  bannerDataUrl: '',
+  questions: [...SAMPLE_QUESTIONS]
+};
+
+let examSession = {
+  studentName: '',
+  studentClass: '',
+  examDate: '',
+  items: [],
+  currentIndex: 0,
+  results: [],
+  locked: false,
+  timerId: null,
+  timeLeft: 30
+};
+
+function getDefaultIndonesianDate() {
+  try {
+    return new Date().toLocaleDateString('id-ID', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+  } catch (e) {
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    appState = {
+      ...appState,
+      ...saved,
+      questions: Array.isArray(saved.questions) && saved.questions.length ? saved.questions : [...SAMPLE_QUESTIONS]
+    };
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {}
+}
+
+function questionsToPipeText(list) {
+  return list.map(item => {
+    const letter = ['A', 'B', 'C', 'D'][item.answerIndex] || 'A';
+    return `${item.q} | ${item.options[0]} | ${item.options[1]} | ${item.options[2]} | ${item.options[3]} | ${letter} | ${item.explanation || ''}`;
+  }).join('\n');
+}
+
+function syncBranding() {
+  appState.schoolName = document.getElementById('schoolNameInput').value.trim() || 'Sekolah Anda';
+  appState.subject = document.getElementById('subjectInput').value.trim() || 'Ujian Sekolah';
+  appState.bannerTitle = document.getElementById('bannerTitleInput').value.trim() || 'Portal Ujian Sekolah Interaktif';
+  appState.secondsPerQuestion = Math.max(5, Math.min(300, Number(document.getElementById('secondsInput').value) || 30));
+
+  document.getElementById('headerSchoolName').innerHTML = `${escapeHtml(appState.schoolName)} <span>EXAM</span>`;
+  document.getElementById('headerExamMeta').textContent = `Mapel/Ujian: ${appState.subject} · ${appState.secondsPerQuestion} detik/soal`;
+  document.getElementById('bannerHeading').textContent = appState.bannerTitle;
+  document.getElementById('bannerSubtext').textContent = `${appState.schoolName} — ${appState.subject}. Kerjakan setiap soal dengan teliti. Nilai dan nomor benar/salah otomatis terkonversi ke Excel.`;
+
+  const logoBox = document.getElementById('headerLogo');
+  if (appState.logoDataUrl) {
+    logoBox.innerHTML = `<img src="${appState.logoDataUrl}" alt="Logo Sekolah">`;
+  } else {
+    logoBox.innerHTML = '🏫';
+  }
+
+  const bannerSection = document.getElementById('bannerSection');
+  const bannerImg = document.getElementById('bannerPreviewImg');
+  if (appState.bannerDataUrl) {
+    bannerImg.src = appState.bannerDataUrl;
+    bannerImg.classList.remove('hidden');
+    bannerSection.classList.add('has-image');
+  } else {
+    bannerImg.removeAttribute('src');
+    bannerImg.classList.add('hidden');
+    bannerSection.classList.remove('has-image');
+  }
+
+  updateBankBadge();
+  saveState();
+}
+
+function updateBankBadge() {
+  const count = appState.questions.length;
+  const badge = document.getElementById('questionCountBadge');
+  badge.textContent = `${count} Soal Siap`;
+  badge.className = count > 0 ? 'badge ok' : 'badge';
+  document.getElementById('bankStatus').textContent = `Status Bank Soal: ${count} butir soal beserta kunci jawaban aktif.`;
+}
+
+function handleImageUpload(event, target) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    if (target === 'logo') appState.logoDataUrl = reader.result;
+    if (target === 'banner') appState.bannerDataUrl = reader.result;
+    syncBranding();
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearBrandingImages() {
+  appState.logoDataUrl = '';
+  appState.bannerDataUrl = '';
+  document.getElementById('logoFileInput').value = '';
+  document.getElementById('bannerFileInput').value = '';
+  syncBranding();
+}
+
+function parseAnswerKey(rawKey) {
+  const val = String(rawKey || '').trim().toUpperCase();
+  if (val === 'A' || val === '1') return 0;
+  if (val === 'B' || val === '2') return 1;
+  if (val === 'C' || val === '3') return 2;
+  if (val === 'D' || val === '4') return 3;
+  return 0;
+}
+
+function parseDelimitedLine(line) {
+  const separator = line.includes('|') ? '|' : (line.includes(';') ? ';' : ',');
+  const parts = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+    } else if (ch === separator && !inQuotes) {
+      parts.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  parts.push(cur.trim());
+  return parts;
+}
+
+function parseQuestionsText(text) {
+  const trimmed = String(text || '').trim();
+  if (!trimmed) return [];
+
+  if (trimmed.startsWith('[')) {
+    const arr = JSON.parse(trimmed);
+    return arr
+      .filter(item => item && item.q && Array.isArray(item.options) && item.options.length >= 2)
+      .map(item => ({
+        q: String(item.q).trim(),
+        options: [
+          String(item.options[0] ?? ''),
+          String(item.options[1] ?? ''),
+          String(item.options[2] ?? ''),
+          String(item.options[3] ?? '')
+        ],
+        answerIndex: typeof item.answerIndex === 'number'
+          ? Math.max(0, Math.min(3, item.answerIndex))
+          : parseAnswerKey(item.answer || item.key || 'A'),
+        explanation: String(item.explanation || '').trim()
+      }));
+  }
+
+  const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const parsed = [];
+  lines.forEach((line, idx) => {
+    const cols = parseDelimitedLine(line);
+    if (idx === 0 && /pertanyaan|question/i.test(cols[0] || '') && cols.length >= 6) return;
+    if (cols.length >= 6) {
+      parsed.push({
+        q: cols[0],
+        options: [cols[1] || '', cols[2] || '', cols[3] || '', cols[4] || ''],
+        answerIndex: parseAnswerKey(cols[5]),
+        explanation: cols[6] || ''
+      });
+    }
+  });
+  return parsed;
+}
+
+function handleQuestionFile(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const content = String(reader.result || '');
+    document.getElementById('rawQuestionText').value = content;
+    processQuestionsFromInput();
+  };
+  reader.readAsText(file);
+}
+
+function processQuestionsFromInput() {
+  try {
+    const parsed = parseQuestionsText(document.getElementById('rawQuestionText').value);
+    if (!parsed.length) {
+      alert('Format soal belum terbaca. Pastikan setiap baris memiliki: Pertanyaan | Opsi A | Opsi B | Opsi C | Opsi D | Kunci (A-D)');
+      return;
+    }
+    appState.questions = parsed;
+    updateBankBadge();
+    saveState();
+    alert(`Berhasil memuat ${parsed.length} soal beserta kunci jawaban!`);
+  } catch (err) {
+    alert('Gagal memproses format soal: ' + err.message);
+  }
+}
+
+function loadSampleQuestions() {
+  appState.questions = [...SAMPLE_QUESTIONS];
+  document.getElementById('rawQuestionText').value = questionsToPipeText(appState.questions);
+  updateBankBadge();
+  saveState();
+}
+
+function downloadSampleCsvTemplate() {
+  const csvRows = [
+    ['Nomor', 'Pertanyaan', 'Opsi A', 'Opsi B', 'Opsi C', 'Opsi D', 'Kunci', 'Pembahasan'],
+    ['1', 'Ibu kota Provinsi Nusa Tenggara Barat adalah?', 'Mataram', 'Denpasar', 'Kupang', 'Surabaya', 'A', 'Mataram adalah ibu kota NTB.'],
+    ['2', 'Hasil dari 15 x 6 adalah?', '75', '80', '90', '95', 'C', '15 x 6 = 90.']
+  ];
+  triggerDownload('template_soal_ujian.csv', csvRows.map(r => r.map(csvEscape).join(',')).join('\n'), 'text/csv;charset=utf-8;');
+}
+
+function showView(viewId) {
+  ['setupView', 'examView', 'resultView'].forEach(id => {
+    document.getElementById(id).classList.toggle('hidden', id !== viewId);
+  });
+}
+
+function startExam() {
+  if (!appState.questions.length) {
+    alert('Silakan unggah atau masukkan soal terlebih dahulu.');
+    return;
+  }
+  const studentName = document.getElementById('studentNameInput').value.trim();
+  const studentClass = document.getElementById('studentClassInput').value.trim();
+  const examDate = document.getElementById('examDateInput').value.trim();
+
+  if (!studentName) {
+    alert('Silakan isi Nama Anak / Siswa terlebih dahulu.');
+    document.getElementById('studentNameInput').focus();
+    return;
+  }
+  if (!studentClass) {
+    alert('Silakan isi Kelas terlebih dahulu.');
+    document.getElementById('studentClassInput').focus();
+    return;
+  }
+  if (!examDate) {
+    alert('Silakan isi Hari / Tanggal terlebih dahulu.');
+    document.getElementById('examDateInput').focus();
+    return;
+  }
+
+  const shouldShuffle = document.getElementById('shuffleOptionSelect').value === 'yes';
+
+  let list = appState.questions.map((q, idx) => ({
+    originalNumber: idx + 1,
+    q: q.q,
+    options: [...q.options],
+    answerIndex: q.answerIndex,
+    explanation: q.explanation || ''
+  }));
+
+  if (shouldShuffle) {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+  }
+
+  examSession = {
+    studentName,
+    studentClass,
+    examDate,
+    items: list,
+    currentIndex: 0,
+    results: [],
+    locked: false,
+    timerId: null,
+    timeLeft: appState.secondsPerQuestion
+  };
+
+  showView('examView');
+  renderExamQuestion();
+}
+
+function renderExamQuestion() {
+  clearInterval(examSession.timerId);
+  examSession.locked = false;
+  examSession.timeLeft = appState.secondsPerQuestion;
+
+  const total = examSession.items.length;
+  const idx = examSession.currentIndex;
+  const item = examSession.items[idx];
+  const displayNumber = idx + 1;
+
+  document.getElementById('examStudentInfo').textContent =
+    `${examSession.studentName} · Kelas ${examSession.studentClass} · ${examSession.examDate}`;
+  document.getElementById('examProgressText').textContent = `Soal ${displayNumber} / ${total}`;
+  document.getElementById('examProgressBar').style.width = `${(idx / total) * 100}%`;
+  document.getElementById('examQuestionNum').textContent = `NOMOR SOAL ${displayNumber}`;
+  document.getElementById('examQuestionText').textContent = item.q;
+  document.getElementById('examFeedback').classList.add('hidden');
+  document.getElementById('nextQuestionBtn').classList.add('hidden');
+
+  const optionsBox = document.getElementById('examOptions');
+  optionsBox.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+
+  item.options.forEach((optText, optIdx) => {
+    if (!optText && optIdx > 1) return;
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.dataset.idx = optIdx;
+    btn.textContent = `${labels[optIdx]}. ${optText}`;
+    btn.onclick = () => submitAnswer(optIdx, btn);
+    optionsBox.appendChild(btn);
+  });
+
+  updateTimerLabel();
+  examSession.timerId = setInterval(() => {
+    examSession.timeLeft--;
+    updateTimerLabel();
+    if (examSession.timeLeft <= 0) {
+      clearInterval(examSession.timerId);
+      submitAnswer(-1, null);
+    }
+  }, 1000);
+}
+
+function updateTimerLabel() {
+  const el = document.getElementById('examTimer');
+  el.textContent = `⏱ ${examSession.timeLeft}s`;
+  el.classList.toggle('urgent', examSession.timeLeft <= 5 && !examSession.locked);
+}
+
+function submitAnswer(chosenIdx, clickedBtn) {
+  if (examSession.locked) return;
+  examSession.locked = true;
+  clearInterval(examSession.timerId);
+  document.getElementById('examTimer').classList.remove('urgent');
+
+  const idx = examSession.currentIndex;
+  const number = idx + 1;
+  const item = examSession.items[idx];
+  const isCorrect = chosenIdx === item.answerIndex;
+  const labels = ['A', 'B', 'C', 'D'];
+
+  const chosenText = chosenIdx >= 0
+    ? `${labels[chosenIdx]}. ${item.options[chosenIdx]}`
+    : 'Waktu Habis / Tidak Dijawab';
+  const correctText = `${labels[item.answerIndex]}. ${item.options[item.answerIndex]}`;
+
+  examSession.results.push({
+    number,
+    question: item.q,
+    chosen: chosenText,
+    correctAnswer: correctText,
+    isCorrect,
+    explanation: item.explanation
+  });
+
+  const buttons = [...document.getElementById('examOptions').children];
+  buttons.forEach(b => {
+    b.disabled = true;
+    const bIdx = Number(b.dataset.idx);
+    if (bIdx === item.answerIndex) b.classList.add('correct');
+    else if (clickedBtn === b && !isCorrect) b.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('examFeedback');
+  fb.classList.remove('hidden');
+  if (isCorrect) {
+    fb.innerHTML = `<strong style="color:var(--green)">✓ Jawaban Benar!</strong>${item.explanation ? '<br>' + escapeHtml(item.explanation) : ''}`;
+  } else {
+    fb.innerHTML = `<strong style="color:var(--red)">✗ Jawaban Kurang Tepat.</strong> Kunci: <b>${escapeHtml(correctText)}</b>${item.explanation ? '<br>' + escapeHtml(item.explanation) : ''}`;
+  }
+
+  document.getElementById('nextQuestionBtn').classList.remove('hidden');
+}
+
+function goNextQuestion() {
+  examSession.currentIndex++;
+  if (examSession.currentIndex >= examSession.items.length) {
+    finishExam();
+  } else {
+    renderExamQuestion();
+  }
+}
+
+function finishExam() {
+  clearInterval(examSession.timerId);
+  const total = examSession.results.length;
+  const correctItems = examSession.results.filter(r => r.isCorrect);
+  const wrongItems = examSession.results.filter(r => !r.isCorrect);
+  const grade = total > 0 ? Math.round((correctItems.length / total) * 100 * 100) / 100 : 0;
+
+  document.getElementById('resultMetaLine').textContent =
+    `Sekolah: ${appState.schoolName} · Mapel: ${appState.subject} · Nama Siswa: ${examSession.studentName} · Kelas: ${examSession.studentClass} · Hari/Tanggal: ${examSession.examDate}`;
+  document.getElementById('finalGrade').textContent = String(grade);
+  document.getElementById('finalCorrectCount').textContent = `${correctItems.length} / ${total}`;
+  document.getElementById('finalWrongCount').textContent = `${wrongItems.length} / ${total}`;
+
+  const okBox = document.getElementById('correctNumbersBox');
+  const badBox = document.getElementById('wrongNumbersBox');
+  okBox.innerHTML = correctItems.length
+    ? correctItems.map(r => `<span class="num-pill ok">No. ${r.number}</span>`).join('')
+    : '<span class="muted">Tidak ada nomor benar</span>';
+  badBox.innerHTML = wrongItems.length
+    ? wrongItems.map(r => `<span class="num-pill bad">No. ${r.number}</span>`).join('')
+    : '<span class="muted">Tidak ada nomor salah</span>';
+
+  const detailBox = document.getElementById('resultDetailList');
+  detailBox.innerHTML = examSession.results.map(r => `
+    <div class="detail-item">
+      <strong>Nomor ${r.number} — <span style="color:${r.isCorrect ? 'var(--green)' : 'var(--red)'}">${r.isCorrect ? 'BENAR' : 'SALAH'}</span></strong><br>
+      <span>Soal: ${escapeHtml(r.question)}</span><br>
+      <span>Jawaban Siswa: ${escapeHtml(r.chosen)} | Kunci: <b>${escapeHtml(r.correctAnswer)}</b></span>
+    </div>
+  `).join('');
+
+  showView('resultView');
+}
+
+function getSummaryMetrics() {
+  const total = examSession.results.length;
+  const correctNums = examSession.results.filter(r => r.isCorrect).map(r => r.number);
+  const wrongNums = examSession.results.filter(r => !r.isCorrect).map(r => r.number);
+  const grade = total > 0 ? Math.round((correctNums.length / total) * 100 * 100) / 100 : 0;
+  return {
+    total,
+    correctCount: correctNums.length,
+    wrongCount: wrongNums.length,
+    correctListText: correctNums.length ? correctNums.join(', ') : '-',
+    wrongListText: wrongNums.length ? wrongNums.join(', ') : '-',
+    grade
+  };
+}
+
+function exportToExcelXls() {
+  const m = getSummaryMetrics();
+  const safeFileName = `Nilai_${(examSession.studentName || 'Siswa').replace(/[^a-zA-Z0-9_-]/g, '_')}.xls`;
+
+  const rowsHtml = examSession.results.map(r => `
+    <tr>
+      <td>${r.number}</td>
+      <td>${escapeHtml(r.question)}</td>
+      <td>${escapeHtml(r.chosen)}</td>
+      <td>${escapeHtml(r.correctAnswer)}</td>
+      <td>${r.isCorrect ? 'BENAR' : 'SALAH'}</td>
+    </tr>
+  `).join('');
+
+  const htmlTable = `
+    <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+    <head><meta charset="UTF-8"></head>
+    <body>
+      <table border="1">
+        <tr><th colspan="5" style="font-size:14pt;background:#1e3a8a;color:#ffffff;">REKAP HASIL UJIAN — ${escapeHtml(appState.schoolName)}</th></tr>
+        <tr><td><b>Mata Pelajaran / Ujian</b></td><td colspan="4">${escapeHtml(appState.subject)}</td></tr>
+        <tr><td><b>Nama Siswa</b></td><td colspan="4">${escapeHtml(examSession.studentName)}</td></tr>
+        <tr><td><b>Kelas</b></td><td colspan="4">${escapeHtml(examSession.studentClass)}</td></tr>
+        <tr><td><b>Hari / Tanggal</b></td><td colspan="4">${escapeHtml(examSession.examDate)}</td></tr>
+        <tr><td><b>Nilai Ujian (0–100)</b></td><td colspan="4"><b>${m.grade}</b></td></tr>
+        <tr><td><b>Jumlah Benar / Salah</b></td><td colspan="4">${m.correctCount} Benar / ${m.wrongCount} Salah (Total ${m.total} Soal)</td></tr>
+        <tr><td><b>Nomor Soal Benar</b></td><td colspan="4">${escapeHtml(m.correctListText)}</td></tr>
+        <tr><td><b>Nomor Soal Salah</b></td><td colspan="4">${escapeHtml(m.wrongListText)}</td></tr>
+        <tr><td colspan="5"></td></tr>
+        <tr style="background:#e2e8f0;font-weight:bold;">
+          <td>No. Soal</td>
+          <td>Pertanyaan</td>
+          <td>Jawaban Siswa</td>
+          <td>Kunci Jawaban</td>
+          <td>Status</td>
+        </tr>
+        ${rowsHtml}
+      </table>
+    </body>
+    </html>
+  `;
+
+  triggerDownload(safeFileName, htmlTable, 'application/vnd.ms-excel;charset=utf-8;');
+}
+
+function exportToCsv() {
+  const m = getSummaryMetrics();
+  const safeFileName = `Nilai_${(examSession.studentName || 'Siswa').replace(/[^a-zA-Z0-9_-]/g, '_')}.csv`;
+  const lines = [
+    ['Sekolah', appState.schoolName],
+    ['Mata Pelajaran', appState.subject],
+    ['Nama Siswa', examSession.studentName],
+    ['Kelas', examSession.studentClass],
+    ['Hari / Tanggal', examSession.examDate],
+    ['Nilai Ujian', m.grade],
+    ['Jumlah Benar', m.correctCount],
+    ['Jumlah Salah', m.wrongCount],
+    ['Nomor Soal Benar', m.correctListText],
+    ['Nomor Soal Salah', m.wrongListText],
+    [],
+    ['No. Soal', 'Pertanyaan', 'Jawaban Siswa', 'Kunci Jawaban', 'Status'],
+    ...examSession.results.map(r => [
+      r.number,
+      r.question,
+      r.chosen,
+      r.correctAnswer,
+      r.isCorrect ? 'BENAR' : 'SALAH'
+    ])
+  ];
+  const csvContent = '\uFEFF' + lines.map(row => row.map(csvEscape).join(',')).join('\n');
+  triggerDownload(safeFileName, csvContent, 'text/csv;charset=utf-8;');
+}
+
+function csvEscape(value) {
+  const s = String(value ?? '');
+  return `"${s.replace(/"/g, '""')}"`;
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function triggerDownload(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function quitToSetup() {
+  clearInterval(examSession.timerId);
+  document.getElementById('studentNameInput').value = '';
+  document.getElementById('studentClassInput').value = '';
+  document.getElementById('examDateInput').value = getDefaultIndonesianDate();
+  showView('setupView');
+}
+
+/* INISIALISASI */
+loadState();
+document.getElementById('schoolNameInput').value = appState.schoolName;
+document.getElementById('subjectInput').value = appState.subject;
+document.getElementById('bannerTitleInput').value = appState.bannerTitle;
+document.getElementById('secondsInput').value = appState.secondsPerQuestion;
+document.getElementById('examDateInput').value = getDefaultIndonesianDate();
+document.getElementById('rawQuestionText').value = questionsToPipeText(appState.questions);
+syncBranding();
+</script>
+</body>
+</html>
