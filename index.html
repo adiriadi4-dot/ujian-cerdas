@@ -246,6 +246,12 @@ textarea {
   line-height: 1.55;
 }
 
+.share-link-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #bae6fd;
+}
+
 /* BUTTONS */
 .btn {
   padding: 11px 17px;
@@ -528,7 +534,8 @@ textarea {
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <span class="badge ok" id="questionCountBadge">0 Soal Siap</span>
-      <button class="btn" onclick="loadSampleQuestions()">Muat Contoh Soal</button>
+      <button class="btn" id="sampleBtn" onclick="loadSampleQuestions()">Muat Contoh Soal</button>
+      <button class="btn hidden" id="teacherModeBtn" onclick="exitStudentSharedMode()">Mode Guru / Buat Soal</button>
     </div>
   </header>
 
@@ -543,7 +550,7 @@ textarea {
 
   <!-- HALAMAN SETUP & MASUK UJIAN -->
   <main id="setupView">
-    <div class="grid-2">
+    <div class="grid-2" id="teacherSetupGrid">
       <!-- KOLOM 1: IDENTITAS SEKOLAH & GAMBAR -->
       <section class="panel">
         <h2 class="section-title">🏫 1. Identitas Sekolah, Logo &amp; Banner</h2>
@@ -558,7 +565,7 @@ textarea {
           </div>
           <div class="field">
             <label for="secondsInput">Waktu per Soal (detik)</label>
-            <input type="number" id="secondsInput" min="5" max="300" value="30">
+            <input type="number" id="secondsInput" min="5" max="300" value="30" onchange="syncBranding()">
           </div>
         </div>
         <div class="field">
@@ -603,9 +610,26 @@ textarea {
       </section>
     </div>
 
+    <!-- PANEL GENERATE LINK UNTUK DIBAGIKAN KE MURID -->
+    <section class="panel" id="shareLinkPanel">
+      <h2 class="section-title">🔗 Generate Link Ujian untuk Dibagikan ke Murid</h2>
+      <p class="muted" style="margin-top:0">
+        Klik tombol di bawah untuk membuat link ujian berisi soal &amp; kunci jawaban yang sudah kamu proses. Bagikan link ini ke grup kelas/murid agar mereka bisa langsung mengerjakan soal.
+      </p>
+      <div class="actions" style="margin-top:0">
+        <button class="btn primary" onclick="generateStudentExamLink()">Buat Link Ujian Murid</button>
+        <button class="btn success" onclick="copyStudentExamLink()">Salin Link</button>
+      </div>
+      <div class="field" style="margin-top:12px;margin-bottom:0">
+        <label for="studentShareLinkInput">Link Ujian Murid</label>
+        <input type="text" id="studentShareLinkInput" class="share-link-input" readonly placeholder="Klik 'Buat Link Ujian Murid' untuk menghasilkan tautan...">
+      </div>
+      <div id="shareLinkInfo" class="muted" style="margin-top:8px"></div>
+    </section>
+
     <!-- KOLOM 3: DATA SISWA (DIISI OLEH ANAK) & MULAI UJIAN -->
     <section class="panel">
-      <h2 class="section-title">✍️ 3. Identitas Peserta Ujian (Diisi Siswa)</h2>
+      <h2 class="section-title">✍️ Identitas Peserta Ujian (Diisi Siswa)</h2>
       <div class="grid-4">
         <div class="field" style="margin-bottom:0">
           <label for="studentNameInput">Nama Anak / Siswa *</label>
@@ -744,6 +768,8 @@ let appState = {
   questions: [...SAMPLE_QUESTIONS]
 };
 
+let isStudentSharedMode = false;
+
 let examSession = {
   studentName: '',
   studentClass: '',
@@ -769,6 +795,141 @@ function getDefaultIndonesianDate() {
   }
 }
 
+function encodePayloadToBase64Url(obj) {
+  const jsonStr = JSON.stringify(obj);
+  const utf8Bytes = new TextEncoder().encode(jsonStr);
+  let binary = '';
+  for (let i = 0; i < utf8Bytes.length; i++) {
+    binary += String.fromCharCode(utf8Bytes[i]);
+  }
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function decodePayloadFromBase64Url(token) {
+  const padded = token.replace(/-/g, '+').replace(/_/g, '/');
+  const padLen = (4 - (padded.length % 4)) % 4;
+  const base64 = padded + '='.repeat(padLen);
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  const jsonStr = new TextDecoder().decode(bytes);
+  return JSON.parse(jsonStr);
+}
+
+function loadSharedExamFromUrlHash() {
+  const hash = window.location.hash || '';
+  if (!hash.startsWith('#ujian=')) return false;
+  const token = hash.slice('#ujian='.length).trim();
+  if (!token) return false;
+
+  try {
+    const payload = decodePayloadFromBase64Url(token);
+    if (!payload || !Array.isArray(payload.questions) || !payload.questions.length) {
+      return false;
+    }
+    appState.schoolName = String(payload.schoolName || 'Sekolah').trim() || 'Sekolah';
+    appState.subject = String(payload.subject || 'Ujian Sekolah').trim() || 'Ujian Sekolah';
+    appState.bannerTitle = String(payload.bannerTitle || 'Lembar Ujian Siswa').trim() || 'Lembar Ujian Siswa';
+    appState.secondsPerQuestion = Math.max(5, Math.min(300, Number(payload.secondsPerQuestion) || 30));
+    appState.questions = payload.questions.map(item => ({
+      q: String(item.q || '').trim(),
+      options: [
+        String(item.options?.[0] ?? ''),
+        String(item.options?.[1] ?? ''),
+        String(item.options?.[2] ?? ''),
+        String(item.options?.[3] ?? '')
+      ],
+      answerIndex: Math.max(0, Math.min(3, Number(item.answerIndex) || 0)),
+      explanation: String(item.explanation || '').trim()
+    }));
+    isStudentSharedMode = true;
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+
+function applyModeVisibility() {
+  document.getElementById('teacherSetupGrid').classList.toggle('hidden', isStudentSharedMode);
+  document.getElementById('shareLinkPanel').classList.toggle('hidden', isStudentSharedMode);
+  document.getElementById('sampleBtn').classList.toggle('hidden', isStudentSharedMode);
+  document.getElementById('teacherModeBtn').classList.toggle('hidden', !isStudentSharedMode);
+}
+
+function generateStudentExamLink() {
+  const textAreaVal = document.getElementById('rawQuestionText').value.trim();
+  if (textAreaVal) {
+    const parsed = parseQuestionsText(textAreaVal);
+    if (parsed.length) {
+      appState.questions = parsed;
+      updateBankBadge();
+      saveState();
+    }
+  }
+
+  if (!appState.questions.length) {
+    alert('Belum ada soal yang siap. Masukkan atau unggah soal terlebih dahulu.');
+    return;
+  }
+
+  syncBranding();
+  const payload = {
+    schoolName: appState.schoolName,
+    subject: appState.subject,
+    bannerTitle: appState.bannerTitle,
+    secondsPerQuestion: appState.secondsPerQuestion,
+    questions: appState.questions
+  };
+
+  const token = encodePayloadToBase64Url(payload);
+  const baseUrl = `${window.location.origin}${window.location.pathname}`;
+  const shareUrl = `${baseUrl}#ujian=${token}`;
+
+  const linkInput = document.getElementById('studentShareLinkInput');
+  linkInput.value = shareUrl;
+
+  const infoEl = document.getElementById('shareLinkInfo');
+  if (shareUrl.length > 16000) {
+    infoEl.innerHTML = `<span style="color:var(--gold)">⚠️ Link berhasil dibuat (${appState.questions.length} soal), namun panjang URL cukup besar (${shareUrl.length} karakter). Jika ada browser yang membatasi URL panjang, kurangi jumlah soal atau ringkas teks soal/pembahasan.</span>`;
+  } else {
+    infoEl.innerHTML = `<span style="color:var(--green)">✓ Link ujian siap dibagikan (${appState.questions.length} soal · ${shareUrl.length} karakter).</span>`;
+  }
+}
+
+function copyStudentExamLink() {
+  const linkInput = document.getElementById('studentShareLinkInput');
+  if (!linkInput.value) {
+    generateStudentExamLink();
+  }
+  const val = linkInput.value;
+  if (!val) return;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(val).then(() => {
+      alert('Link ujian murid berhasil disalin ke clipboard!');
+    }).catch(() => {
+      linkInput.select();
+      document.execCommand('copy');
+      alert('Link ujian murid berhasil disalin!');
+    });
+  } else {
+    linkInput.select();
+    document.execCommand('copy');
+    alert('Link ujian murid berhasil disalin!');
+  }
+}
+
+function exitStudentSharedMode() {
+  isStudentSharedMode = false;
+  history.replaceState(null, '', window.location.pathname + window.location.search);
+  loadState();
+  syncInputsFromState();
+  applyModeVisibility();
+  syncBranding();
+}
+
 function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -781,6 +942,7 @@ function loadState() {
 }
 
 function saveState() {
+  if (isStudentSharedMode) return;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
   } catch (e) {}
@@ -794,18 +956,22 @@ function questionsToPipeText(list) {
 }
 
 function syncBranding() {
-  appState.schoolName = document.getElementById('schoolNameInput').value.trim() || 'Sekolah Anda';
-  appState.subject = document.getElementById('subjectInput').value.trim() || 'Ujian Sekolah';
-  appState.bannerTitle = document.getElementById('bannerTitleInput').value.trim() || 'Portal Ujian Sekolah Interaktif';
-  appState.secondsPerQuestion = Math.max(5, Math.min(300, Number(document.getElementById('secondsInput').value) || 30));
+  if (!isStudentSharedMode) {
+    appState.schoolName = document.getElementById('schoolNameInput').value.trim() || 'Sekolah Anda';
+    appState.subject = document.getElementById('subjectInput').value.trim() || 'Ujian Sekolah';
+    appState.bannerTitle = document.getElementById('bannerTitleInput').value.trim() || 'Portal Ujian Sekolah Interaktif';
+    appState.secondsPerQuestion = Math.max(5, Math.min(300, Number(document.getElementById('secondsInput').value) || 30));
+  }
 
   document.getElementById('headerSchoolName').innerHTML = `${escapeHtml(appState.schoolName)} <span>EXAM</span>`;
   document.getElementById('headerExamMeta').textContent = `Mapel/Ujian: ${appState.subject} · ${appState.secondsPerQuestion} detik/soal`;
   document.getElementById('bannerHeading').textContent = appState.bannerTitle;
-  document.getElementById('bannerSubtext').textContent = `${appState.schoolName} — ${appState.subject}. Kerjakan setiap soal dengan teliti. Nilai dan nomor benar/salah otomatis terkonversi ke Excel.`;
+  document.getElementById('bannerSubtext').textContent = isStudentSharedMode
+    ? `${appState.schoolName} — ${appState.subject}. Isi Nama, Kelas, dan Hari/Tanggal lalu klik Mulai Ujian Sekarang.`
+    : `${appState.schoolName} — ${appState.subject}. Kerjakan setiap soal dengan teliti. Nilai dan nomor benar/salah otomatis terkonversi ke Excel.`;
 
   const logoBox = document.getElementById('headerLogo');
-  if (appState.logoDataUrl) {
+  if (!isStudentSharedMode && appState.logoDataUrl) {
     logoBox.innerHTML = `<img src="${appState.logoDataUrl}" alt="Logo Sekolah">`;
   } else {
     logoBox.innerHTML = '🏫';
@@ -813,7 +979,7 @@ function syncBranding() {
 
   const bannerSection = document.getElementById('bannerSection');
   const bannerImg = document.getElementById('bannerPreviewImg');
-  if (appState.bannerDataUrl) {
+  if (!isStudentSharedMode && appState.bannerDataUrl) {
     bannerImg.src = appState.bannerDataUrl;
     bannerImg.classList.remove('hidden');
     bannerSection.classList.add('has-image');
@@ -1291,14 +1457,22 @@ function quitToSetup() {
   showView('setupView');
 }
 
+function syncInputsFromState() {
+  document.getElementById('schoolNameInput').value = appState.schoolName;
+  document.getElementById('subjectInput').value = appState.subject;
+  document.getElementById('bannerTitleInput').value = appState.bannerTitle;
+  document.getElementById('secondsInput').value = appState.secondsPerQuestion;
+  document.getElementById('rawQuestionText').value = questionsToPipeText(appState.questions);
+}
+
 /* INISIALISASI */
-loadState();
-document.getElementById('schoolNameInput').value = appState.schoolName;
-document.getElementById('subjectInput').value = appState.subject;
-document.getElementById('bannerTitleInput').value = appState.bannerTitle;
-document.getElementById('secondsInput').value = appState.secondsPerQuestion;
+const loadedFromShareLink = loadSharedExamFromUrlHash();
+if (!loadedFromShareLink) {
+  loadState();
+}
+syncInputsFromState();
 document.getElementById('examDateInput').value = getDefaultIndonesianDate();
-document.getElementById('rawQuestionText').value = questionsToPipeText(appState.questions);
+applyModeVisibility();
 syncBranding();
 </script>
 </body>
